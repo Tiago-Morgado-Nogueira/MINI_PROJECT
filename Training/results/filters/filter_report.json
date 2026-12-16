@@ -1,0 +1,174 @@
+{
+  "config": {
+    "fs": 100.0,
+    "cutoff_hz": 10.0,
+    "fir_taps": 25,
+    "iir_order": 4,
+    "fir_coef_frac": 15,
+    "iir_coef_frac": 29,
+    "iir_state_frac": 8
+  },
+  "cutoff_justification": {
+    "n_gesture_windows": 120,
+    "n_rest_windows": 108,
+    "method": "cumulative power of (gesture PSD - rest PSD), training sessions only",
+    "f90_hz": {
+      "ax": 5.08,
+      "ay": 7.81,
+      "az": 24.22,
+      "gx": 7.81,
+      "gy": 3.91,
+      "gz": 5.08
+    },
+    "f95_hz": {
+      "ax": 10.55,
+      "ay": 11.33,
+      "az": 37.5,
+      "gx": 10.94,
+      "gy": 7.81,
+      "gz": 8.98
+    },
+    "f99_hz": {
+      "ax": 39.45,
+      "ay": 31.25,
+      "az": 47.66,
+      "gx": 30.86,
+      "gy": 14.06,
+      "gz": 18.36
+    },
+    "median_f95_hz": 10.7421875,
+    "median_f99_hz": 31.0546875,
+    "chosen_cutoff_hz": 10.0,
+    "raw_saturated_samples_in_gesture_windows": 0
+  },
+  "frequency_response": {
+    "fir": {
+      "taps": 25,
+      "f_minus3dB_hz": 8.337498749374689,
+      "att_dB": {
+        "10": -6.002239592357823,
+        "15": -27.952896242446094,
+        "20": -54.00268794635893,
+        "25": -53.17262381928203,
+        "30": -52.07713994469184
+      },
+      "passband_max_dev_dB_0_5Hz": 0.4024313835518327,
+      "delay_samples": 12.0,
+      "delay_ms": 120.0,
+      "linear_phase": true
+    },
+    "iir": {
+      "order": 4,
+      "sections": 2,
+      "f_minus3dB_hz": 10.013001500750375,
+      "att_dB": {
+        "10": -2.9880508394450085,
+        "15": -15.720754946940554,
+        "20": -27.94510609606208,
+        "25": -39.04207771515971,
+        "30": -50.1432975658361
+      },
+      "passband_max_dev_dB_0_5Hz": 0.01352214897454902,
+      "group_delay_ms": {
+        "1": 40.41316960665053,
+        "3": 42.15176969602582,
+        "5": 46.684294220139655,
+        "10": 62.9367897545722
+      },
+      "linear_phase": false
+    }
+  },
+  "specification": {
+    "fir": {
+      "passband_edge_fp_hz": 5.0,
+      "stopband_edge_fs_hz": 15.0,
+      "transition_bw_hz": 10.0,
+      "passband_ripple_Rp_dB": 0.40246449806546336,
+      "stopband_attenuation_As_dB": 28.142316998992033
+    },
+    "iir": {
+      "passband_edge_fp_hz": 5.0,
+      "stopband_edge_fs_hz": 15.0,
+      "transition_bw_hz": 10.0,
+      "passband_ripple_Rp_dB": 0.01352214897454031,
+      "stopband_attenuation_As_dB": 15.786433737811926
+    }
+  },
+  "hardware_cost": {
+    "fir_acc_bits_rule": 37,
+    "fir_acc_bits_exact_bound": 32,
+    "fir_symmetric": true,
+    "fir_multiplies_per_sample_per_channel": 25,
+    "fir_multiplies_using_symmetry": 13,
+    "fir_nonzero_coefficients": 21,
+    "iir_multiplies_per_sample_per_channel": 10,
+    "iir_acc_bits_rule": 67,
+    "iir_acc_bits_exact_bound": 55,
+    "iir_internal_signal_bits_exact_bound": 25,
+    "accumulator_used_bits": 64,
+    "clock_cycles_between_samples_at_100MHz": 1000000
+  },
+  "fixed_point": {
+    "fir_coef_format": "Q1.15 (int16)",
+    "fir_dc_gain_quantized": 0.99993896484375,
+    "fir_resp_err_passband_dB": 0.0005301583207901545,
+    "iir_coef_format": "Q2.29 (int32), signals int32 with 8 extra fractional bits",
+    "iir_max_pole_radius_float": 0.7954487996629805,
+    "iir_max_pole_radius_q29": 0.7954487999040541,
+    "iir_max_pole_radius_q13": 0.7954183991381517,
+    "iir_resp_err_passband_dB_q29": 4.1410018318773105e-07,
+    "iir_resp_err_passband_dB_q13": 0.05116430977903069,
+    "iir_dc_gain_q13": 1.005907892011915,
+    "iir_stable_after_quantization": true,
+    "fir_vs_float_max_abs_err_LSB": 2.117854505257128,
+    "fir_vs_float_rms_err_LSB": 0.3569587988917566,
+    "fir_saturated_output_samples": 0,
+    "fir_compared_samples": 585252,
+    "iir_vs_float_max_abs_err_LSB": 0.5896224117502129,
+    "iir_vs_float_rms_err_LSB": 0.29016212148297743,
+    "iir_saturated_output_samples": 1,
+    "iir_compared_samples": 585251
+  },
+  "effect_on_training_data": {
+    "fir": {
+      "noise_band": "15.0-50.0 Hz",
+      "noise_power_change_dB": {
+        "ax": -45.2,
+        "ay": -42.2,
+        "az": -45.9,
+        "gx": -43.1,
+        "gy": -41.9,
+        "gz": -41.0
+      },
+      "gesture_band": "0.3-5.0 Hz",
+      "gesture_power_kept_pct": {
+        "ax": 100.7,
+        "ay": 99.7,
+        "az": 101.6,
+        "gx": 101.5,
+        "gy": 102.8,
+        "gz": 102.9
+      }
+    },
+    "iir": {
+      "noise_band": "15.0-50.0 Hz",
+      "noise_power_change_dB": {
+        "ax": -28.4,
+        "ay": -26.5,
+        "az": -28.6,
+        "gx": -26.3,
+        "gy": -25.3,
+        "gz": -24.9
+      },
+      "gesture_band": "0.3-5.0 Hz",
+      "gesture_power_kept_pct": {
+        "ax": 100.4,
+        "ay": 100.0,
+        "az": 100.7,
+        "gx": 100.7,
+        "gy": 101.1,
+        "gz": 101.1
+      }
+    }
+  }
+}

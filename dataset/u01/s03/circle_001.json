@@ -1,0 +1,53 @@
+{
+  "label": "circle",
+  "user": "u01",
+  "session": "s03",
+  "recording_index": 1,
+  "recorded_at_utc": "2026-12-14T22:47:53+00:00",
+  "sensor": "LSM6DSO32",
+  "sensor_placement": "back of right hand, x-axis towards fingers, z-axis out of the hand",
+  "who_am_i": "0x6c",
+  "fs_hz": 100,
+  "accel_range_g": 4,
+  "gyro_range_dps": 500,
+  "accel_lsb_per_g": 8196.72131147541,
+  "gyro_lsb_per_dps": 57.142857142857146,
+  "sensor_cfg": 5,
+  "channels": [
+    "ax",
+    "ay",
+    "az",
+    "gx",
+    "gy",
+    "gz"
+  ],
+  "units_raw": "int16 counts; divide by *_lsb_per_* for g and deg/s",
+  "protocol": {
+    "reps": 10,
+    "lead_s": 4.0,
+    "period_s": 6.0,
+    "gesture_s": 3.0,
+    "tail_s": 2.0
+  },
+  "cue_seq": [
+    410,
+    1009,
+    1609,
+    2209,
+    2809,
+    3409,
+    4007,
+    4606,
+    5204,
+    5809
+  ],
+  "notes": "",
+  "stats": {
+    "n_samples": 6603,
+    "lost_frames_uart": 0,
+    "missed_ticks_sampling": 0,
+    "i2c_errors": 0,
+    "duration_s": 66.02,
+    "checksum_errors": 0
+  }
+}

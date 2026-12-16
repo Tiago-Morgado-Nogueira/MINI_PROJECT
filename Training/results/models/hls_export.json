@@ -1,0 +1,145 @@
+{
+  "condition": "iir",
+  "T": 150,
+  "cnn": {
+    "float": {
+      "val": 0.9824561403508771,
+      "test": 0.9090909090909091,
+      "agree_float_all": 1.0,
+      "n_disagree": 0
+    },
+    "sweep": {
+      "w16a16": {
+        "val": 0.9824561403508771,
+        "test": 0.9090909090909091,
+        "agree_float_all": 1.0,
+        "n_disagree": 0,
+        "acc_bits": 34
+      },
+      "w8a16": {
+        "val": 0.9824561403508771,
+        "test": 0.9090909090909091,
+        "agree_float_all": 1.0,
+        "n_disagree": 0,
+        "acc_bits": 26
+      },
+      "w6a16": {
+        "val": 0.9824561403508771,
+        "test": 0.9272727272727272,
+        "agree_float_all": 0.999409681227863,
+        "n_disagree": 1,
+        "acc_bits": 24
+      },
+      "w4a16": {
+        "val": 0.9298245614035088,
+        "test": 0.9454545454545454,
+        "agree_float_all": 0.9970484061393152,
+        "n_disagree": 5,
+        "acc_bits": 21
+      },
+      "w8a8": {
+        "val": 0.9824561403508771,
+        "test": 0.9090909090909091,
+        "agree_float_all": 1.0,
+        "n_disagree": 0,
+        "acc_bits": 18
+      }
+    },
+    "chosen": {
+      "wbits": 8,
+      "abits": 16,
+      "acc_t": "int32_t",
+      "formats": {
+        "FZ": 11,
+        "FW1": 8,
+        "FA1": 9,
+        "FW2": 9,
+        "FA2": 9,
+        "FW3": 8,
+        "R1": 10,
+        "R2": 9
+      },
+      "max_abs": {
+        "acc1": 9215804,
+        "sum1": 27262416,
+        "acc2": 7385207,
+        "sum2": 9177237,
+        "acc3": 6011416
+      },
+      "val": 0.9824561403508771,
+      "test": 0.9090909090909091,
+      "agree_float_all": 1.0,
+      "n_disagree": 0
+    }
+  },
+  "snn": {
+    "float": {
+      "val": 0.9824561403508771,
+      "test": 0.9636363636363636,
+      "agree_float_all": 1.0,
+      "n_disagree": 0
+    },
+    "sweep": {
+      "w16": {
+        "val": 0.9649122807017544,
+        "test": 0.9636363636363636,
+        "agree_float_all": 0.999409681227863,
+        "n_disagree": 1,
+        "mem_bits": 21
+      },
+      "w12": {
+        "val": 0.9649122807017544,
+        "test": 0.9636363636363636,
+        "agree_float_all": 0.999409681227863,
+        "n_disagree": 1,
+        "mem_bits": 17
+      },
+      "w8": {
+        "val": 0.9649122807017544,
+        "test": 0.9636363636363636,
+        "agree_float_all": 0.999409681227863,
+        "n_disagree": 1,
+        "mem_bits": 13
+      },
+      "w6": {
+        "val": 0.9473684210526315,
+        "test": 0.9454545454545454,
+        "agree_float_all": 0.9982290436835891,
+        "n_disagree": 3,
+        "mem_bits": 11
+      }
+    },
+    "chosen": {
+      "wbits": 16,
+      "TH_counts": [
+        109,
+        49,
+        126,
+        77,
+        125,
+        81
+      ],
+      "BETA_Q": 29491,
+      "formats": {
+        "FS1": 14,
+        "FS2": 14,
+        "FO": 15
+      },
+      "max_abs_membrane": 634259,
+      "spikes_per_window_mean": {
+        "input": 510.56729634002363,
+        "layer1": 1061.7868949232586,
+        "layer2": 1421.405548996458
+      },
+      "spikes_per_window_max": {
+        "input": 817,
+        "layer1": 1614,
+        "layer2": 2176
+      },
+      "val": 0.9649122807017544,
+      "test": 0.9636363636363636,
+      "agree_float_all": 0.999409681227863,
+      "n_disagree": 1
+    }
+  }
+}
