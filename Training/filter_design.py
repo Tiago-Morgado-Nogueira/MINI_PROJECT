@@ -36,7 +36,6 @@ WARMUP = int(FS)              # first 1 s of every recording skipped in metrics:
                               # state while gravity is ~8200 counts (start-up transient, not signal)
 
 
-# ------------------------------------------------------------------ helpers
 def welch_psd(x, nperseg=256):
     f, p = signal.welch(x - x.mean(axis=0), fs=FS, nperseg=min(nperseg, len(x)), axis=0)
     return f, p
@@ -90,7 +89,6 @@ def group_delay_sos(sos, freqs):
     return gd
 
 
-# ------------------------------------------------------------------ main analysis
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -285,7 +283,6 @@ def main():
     print(markdown(rep))
 
 
-# ------------------------------------------------------------------ outputs
 def write_c_header(path, filt):
     fq = filt["fir_q"].tolist()
     iq = filt["iir_q"].tolist()

@@ -1,0 +1,270 @@
+{
+  "set": ".\\replay_set_fir.npz",
+  "condition": "fir",
+  "n_windows": 112,
+  "repeat": 1,
+  "cnn": {
+    "swap_us": 31922.16,
+    "bitstream_bytes": 3958612,
+    "hw_vs_python": {
+      "logits_exact": "0/112",
+      "max_abs_logit_deviation": 12741371,
+      "class_agreement": 0.9464285714285714
+    },
+    "hw_vs_arm_sw": {
+      "mismatches": 0,
+      "runs_compared": 112
+    },
+    "repeat_consistency": true,
+    "accuracy_val": 0.9649122807017544,
+    "accuracy_test": 0.9272727272727272,
+    "per_class_test": {
+      "circle": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "support": 10
+      },
+      "square": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "support": 10
+      },
+      "triangle": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "support": 10
+      },
+      "line": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10
+      },
+      "idle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 15
+      }
+    },
+    "confusion_test": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        15
+      ]
+    ],
+    "timing_us": {
+      "axi_write_window": {
+        "n": 112,
+        "mean": 138.7493131868132,
+        "std": 0.028608721558784637,
+        "min": 138.68923076923076,
+        "max": 138.86153846153846
+      },
+      "accelerator": {
+        "n": 112,
+        "mean": 51.19228021978022,
+        "std": 0.05108095657531049,
+        "min": 51.027692307692305,
+        "max": 51.24923076923077
+      },
+      "axi_read_result": {
+        "n": 112,
+        "mean": 2.7890384615384614,
+        "std": 0.01962071727819883,
+        "min": 2.750769230769231,
+        "max": 2.8184615384615386
+      },
+      "arm_software_reference": {
+        "n": 112,
+        "mean": 6387.122637362637,
+        "std": 5.458966098667665,
+        "min": 6382.236923076923,
+        "max": 6395.526153846154
+      },
+      "uart_result_frame": {
+        "n": 111,
+        "mean": 198.11711711711712,
+        "std": 0.3340558213132818,
+        "min": 197.48923076923077,
+        "max": 198.67384615384614
+      },
+      "pc_round_trip_incl_uart": {
+        "n": 112,
+        "mean": 31996.23125016972,
+        "std": 140.32447354580964,
+        "min": 31561.199997668155,
+        "max": 32473.100000061095
+      }
+    },
+    "robustness": {
+      "bad_checksum": "rejected: replay refused: bad checksum",
+      "truncated": "rejected: replay refused: timeout",
+      "valid_after_errors_exact": false
+    }
+  },
+  "snn": {
+    "swap_us": 31922.37230769231,
+    "bitstream_bytes": 3958612,
+    "hw_vs_python": {
+      "logits_exact": "0/112",
+      "max_abs_logit_deviation": 3748491,
+      "class_agreement": 0.9464285714285714,
+      "spike_counts_exact": "0/112"
+    },
+    "hw_vs_arm_sw": {
+      "mismatches": 0,
+      "runs_compared": 112
+    },
+    "repeat_consistency": true,
+    "spikes_per_window_mean": {
+      "input": 551.4,
+      "layer1": 1136.3,
+      "layer2": 1520.0
+    },
+    "accuracy_val": 0.9649122807017544,
+    "accuracy_test": 0.9454545454545454,
+    "per_class_test": {
+      "circle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10
+      },
+      "square": {
+        "precision": 0.7692307692307693,
+        "recall": 1.0,
+        "support": 10
+      },
+      "triangle": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "support": 10
+      },
+      "line": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 10
+      },
+      "idle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 15
+      }
+    },
+    "confusion_test": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        15
+      ]
+    ],
+    "timing_us": {
+      "axi_write_window": {
+        "n": 112,
+        "mean": 138.7500824175824,
+        "std": 0.030282244126252064,
+        "min": 138.69538461538463,
+        "max": 138.82461538461538
+      },
+      "accelerator": {
+        "n": 112,
+        "mean": 410.56631868131865,
+        "std": 6.572710669450631,
+        "min": 398.84923076923076,
+        "max": 418.0338461538461
+      },
+      "axi_read_result": {
+        "n": 112,
+        "mean": 2.829368131868132,
+        "std": 0.029765724245253863,
+        "min": 2.750769230769231,
+        "max": 2.8984615384615386
+      },
+      "arm_software_reference": {
+        "n": 112,
+        "mean": 7426.880494505494,
+        "std": 1606.515821794072,
+        "min": 4461.732307692308,
+        "max": 9185.636923076923
+      },
+      "uart_result_frame": {
+        "n": 111,
+        "mean": 198.09386001386005,
+        "std": 0.3434796153706489,
+        "min": 197.43076923076924,
+        "max": 198.79076923076923
+      },
+      "pc_round_trip_incl_uart": {
+        "n": 112,
+        "mean": 31996.643749932577,
+        "std": 142.59105664014234,
+        "min": 31591.09999978682,
+        "max": 32418.80000132369
+      }
+    },
+    "robustness": {
+      "bad_checksum": "rejected: replay refused: bad checksum",
+      "truncated": "rejected: replay refused: timeout",
+      "valid_after_errors_exact": false
+    }
+  }
+}

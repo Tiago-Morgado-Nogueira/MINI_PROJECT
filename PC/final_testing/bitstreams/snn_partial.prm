@@ -1,0 +1,11 @@
+===================================
+Configuration Memory information
+===================================
+File Format        BIN
+Interface          SMAPX32
+Size               4M
+Start Address      0x00000000
+End Address        0x003FFFFF
+
+Addr1         Addr2         Date                    File(s)
+0x00000000    0x003C6753    Dec 16 22:24:16 2026    C:/Vivado_Projects/imu_acq/imu_acq.runs/child_0_impl_1/system_i_rp_accel_snn_shape_inst_1_partial.bit

@@ -43,7 +43,6 @@ HEADROOM = 1.25            # activations: max seen on train * 1.25 must fit (liv
 BETA_SHIFT = 15
 
 
-# ============================================================================ helpers
 def frac_bits(max_abs, bits):
     """Largest number of fractional bits F such that max_abs * 2^F fits a signed `bits` integer."""
     lim = 2 ** (bits - 1) - 1
@@ -82,7 +81,6 @@ def load_npz(path):
     return {k: d[k] for k in d.files}
 
 
-# ============================================================================ CNN
 def cnn_float(P, Z):
     """Float forward with pooling as SUMS and the 1/3, 1/2 folded into the next weights (same maths
     as the torch model). Z: (N, T, 6) normalised. Returns logits and the intermediate tensors."""
@@ -152,7 +150,6 @@ def cnn_int(q, X):
     return out, stats
 
 
-# ============================================================================ SNN
 def snn_float(P, S, n_bins):
     """Float SNN, same equations as train_models.build_snn. S: (N, T, 12) spikes."""
     beta = float(np.ravel(P["beta"])[0])
@@ -230,7 +227,6 @@ def snn_int(q, X):
     return acc, {"mem": mx, "acc": np.abs(acc).max(), "spikes": nspk}
 
 
-# ============================================================================ C header writers
 def c_array(name, ctype, a, per_line=16):
     a = np.asarray(a)
     dims = "".join(f"[{d}]" for d in a.shape)
@@ -308,7 +304,6 @@ def write_vectors(path, X, y, logits, extra=None):
             f.write(" ".join(map(str, row)) + "\n")
 
 
-# ============================================================================ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="../dataset")
@@ -341,7 +336,6 @@ def main():
         r["n_disagree"] = int(np.sum(pred != ref_pred))
         return r
 
-    # ------------------------------------------------------------------ CNN
     P = load_npz(res_dir / f"cnn_{args.cond}.npz")
     mean, std = P["mean"], P["std"]
     nf = fit_normalization(ds["train"][0])
@@ -374,7 +368,6 @@ def main():
                           rng.choice(split_idx["train"].stop, max(0, args.n_vectors - (len(yall) - split_idx["val"].start)), replace=False)])
     write_vectors(hls / "cnn" / "tv_cnn.txt", Xall[sel], yall[sel], lo[sel])
 
-    # ------------------------------------------------------------------ SNN
     P = load_npz(res_dir / f"snn_{args.cond}.npz")
     n_bins = P["fc_out.weight"].shape[1] // P["fc2.weight"].shape[0]
     theta = float(np.ravel(P["theta"])[0])
@@ -405,7 +398,6 @@ def main():
                             **scores(lo.argmax(1), fpred)}
     write_vectors(hls / "snn" / "tv_snn.txt", Xall[sel], yall[sel], lo[sel], extra=sp[sel])
 
-    # ------------------------------------------------------------------ report
     (res_dir / "hls_export.json").write_text(json.dumps(out, indent=2))
     write_report(out, res_dir)
     print(f"\nwritten: {hls / 'cnn'}/cnn_weights.h tv_cnn.txt, {hls / 'snn'}/snn_weights.h tv_snn.txt, "

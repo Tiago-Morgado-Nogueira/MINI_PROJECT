@@ -59,7 +59,6 @@ SNN_THETAS = [0.1, 0.2, 0.4, 0.8]    # delta-encoding threshold, in units of the
                                      # Max 1 spike/step/direction -> small theta cannot follow fast gestures (slew limit)
 
 
-# ============================================================================ data
 def prepare(recs, condition, filt):
     ds = build_dataset(recs, condition, filt)
     return {s: (X[:, ::DECIM, :], y) for s, (X, y) in ds.items()}
@@ -90,7 +89,6 @@ def class_weights(y):
     return w.astype(np.float32)
 
 
-# ============================================================================ models (torch imported lazily)
 def build_cnn(T, c1, c2, k1, k2):
     import torch.nn as nn
 
@@ -156,7 +154,6 @@ def build_snn(n_in, h1, h2, beta, slope, n_bins, **_):
     return SpikingMLP()
 
 
-# ============================================================================ training / evaluation
 def to_tensor(X, kind):
     import torch
     if kind == "cnn":
@@ -249,7 +246,6 @@ def readout_probe(S_tr, y_tr, S_va, y_va, bins=(1, 3, 5, 10, 15)):
     return out
 
 
-# ============================================================================ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", required=True)
@@ -301,7 +297,6 @@ def main():
                 res[k] = prev[k]
         print("Reusing CNN results from", out / "results.json")
 
-    # ---------------------------------------------------------------- CNN architecture search (val)
     arch_name = res.get("cnn_arch", {}).get("name", "base")
     if not args.skip_arch_search and not args.only_snn:
         print("\n=== CNN architecture search (validation accuracy) ===")
@@ -323,7 +318,6 @@ def main():
     if not args.only_snn:
         res["cnn_arch"] = {"name": arch_name, **CNN_ARCHS[arch_name], "pool": CNN_POOL}
 
-    # ---------------------------------------------------------------- final CNNs
     if not args.only_snn:
         print(f"\n=== CNN ({arch_name}) ===")
     for cond in ([] if args.only_snn else CONDITIONS):
@@ -339,7 +333,6 @@ def main():
         np.savez(out / f"cnn_{cond}.npz", mean=norm[cond][0], std=norm[cond][1],
                  **{k: v.numpy() for k, v in m.state_dict().items()})
 
-    # ---------------------------------------------------------------- SNN encoding sweep (val)
     def snn_xy(cond, split, theta):
         X, y = data[cond][split]
         m, s = norm[cond]
@@ -376,7 +369,6 @@ def main():
     res["snn_cfg"] = {**SNN_CFG, "n_in": 12, "theta": theta, "encoding": "signed send-on-delta, UP/DOWN per channel"}
     print(f"  chosen theta: {theta}")
 
-    # ---------------------------------------------------------------- final SNNs
     print("\n=== SNN ===")
     snn_test_inputs = {}
     for cond in CONDITIONS:
@@ -395,7 +387,6 @@ def main():
                  beta=SNN_CFG["beta"], **{k: v.numpy() for k, v in m.state_dict().items()})
         snn_test_inputs[cond] = snn_xy(cond, "test", theta)
 
-    # ---------------------------------------------------------------- TEST, once, for the 6 final models
     print("\n=== TEST (s05), evaluated once ===")
     for cond in CONDITIONS:
         if ("cnn", cond) in final:
@@ -421,7 +412,6 @@ def main():
     print(f"\nEverything written to {out}")
 
 
-# ============================================================================ outputs
 def report(res):
     L = ["# CNN vs SNN — 6 configurations", "",
          f"Split by session: train {res['protocol']['split']['train']}, val {res['protocol']['split']['val']}, "

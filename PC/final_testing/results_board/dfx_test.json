@@ -1,0 +1,127 @@
+{
+  "bitstream_bytes": {
+    "SNN": 3958612,
+    "CNN": 3958612
+  },
+  "n_swaps": 10,
+  "swap_us": {
+    "mean": 31922.283692307694,
+    "std": 0.12277569976305536,
+    "min": 31922.095384615386,
+    "max": 31922.50153846154
+  },
+  "all_exact": true,
+  "all_identity_ok": true,
+  "swaps": [
+    {
+      "cycle": 0,
+      "to": "SNN",
+      "swap_us": 31922.323076923076,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 558.516923076923,
+      "downtime_us": 32480.84,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 0,
+      "to": "CNN",
+      "swap_us": 31922.144615384615,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 192.76923076923077,
+      "downtime_us": 32114.913846153846,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 1,
+      "to": "SNN",
+      "swap_us": 31922.304615384615,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 558.5969230769231,
+      "downtime_us": 32480.901538461538,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 1,
+      "to": "CNN",
+      "swap_us": 31922.50153846154,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 192.79384615384615,
+      "downtime_us": 32115.295384615387,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 2,
+      "to": "SNN",
+      "swap_us": 31922.316923076924,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 558.5784615384615,
+      "downtime_us": 32480.895384615385,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 2,
+      "to": "CNN",
+      "swap_us": 31922.095384615386,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 192.79384615384615,
+      "downtime_us": 32114.889230769233,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 3,
+      "to": "SNN",
+      "swap_us": 31922.35076923077,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 558.5353846153846,
+      "downtime_us": 32480.886153846153,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 3,
+      "to": "CNN",
+      "swap_us": 31922.28307692308,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 192.68,
+      "downtime_us": 32114.96307692308,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 4,
+      "to": "SNN",
+      "swap_us": 31922.36923076923,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 558.5384615384615,
+      "downtime_us": 32480.90769230769,
+      "exact": "20/20",
+      "identity_ok": true
+    },
+    {
+      "cycle": 4,
+      "to": "CNN",
+      "swap_us": 31922.14769230769,
+      "bitstream_bytes": 3958612,
+      "samples_lost": 2,
+      "first_inference_us": 192.81230769230768,
+      "downtime_us": 32114.96,
+      "exact": "20/20",
+      "identity_ok": true
+    }
+  ]
+}

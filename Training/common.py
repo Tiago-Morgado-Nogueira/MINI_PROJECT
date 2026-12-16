@@ -38,7 +38,6 @@ CONFIG = {
 CONDITIONS = ["raw", "fir", "iir"]
 
 
-# ----------------------------------------------------------------------------- loading
 @dataclass
 class Recording:
     path: Path
@@ -84,7 +83,6 @@ def counts_to_physical(counts, meta):
     return out
 
 
-# ----------------------------------------------------------------------------- filters
 def design_fir():
     return signal.firwin(CONFIG["fir_taps"], CONFIG["cutoff_hz"], fs=CONFIG["fs"], window="hamming")
 
@@ -172,7 +170,6 @@ def make_filters():
     return {"fir": h, "fir_q": quantize_fir(h), "iir": sos, "iir_q": quantize_sos(sos)}
 
 
-# ----------------------------------------------------------------------------- windows
 def cut_windows(rec, x, shifts=(0,), with_rest_idle=False):
     """Labelled windows from one (already filtered) recording.
     Gesture windows start at each cue (+ shift). Rest windows (label idle) start where the
