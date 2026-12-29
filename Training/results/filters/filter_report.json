@@ -90,7 +90,7 @@
       "passband_edge_fp_hz": 5.0,
       "stopband_edge_fs_hz": 15.0,
       "transition_bw_hz": 10.0,
-      "passband_ripple_Rp_dB": 0.01352214897454031,
+      "passband_ripple_Rp_dB": 0.013522148974540309,
       "stopband_attenuation_As_dB": 15.786433737811926
     }
   },
@@ -121,7 +121,7 @@
     "iir_dc_gain_q13": 1.005907892011915,
     "iir_stable_after_quantization": true,
     "fir_vs_float_max_abs_err_LSB": 2.117854505257128,
-    "fir_vs_float_rms_err_LSB": 0.3569587988917566,
+    "fir_vs_float_rms_err_LSB": 0.35695879889175663,
     "fir_saturated_output_samples": 0,
     "fir_compared_samples": 585252,
     "iir_vs_float_max_abs_err_LSB": 0.5896224117502129,
